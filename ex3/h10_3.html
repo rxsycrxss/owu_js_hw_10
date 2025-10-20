@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagination Example</title>
+    <style>
+        .object-container {
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+        }
+    </style>
+</head>
+<body>
+<div id="objects-container" class="object-container"></div>
+<button id="prev" onclick="changePage(-1)">Prev</button>
+<button id="next" onclick="changePage(1)">Next</button>
+
+<script>
+    const totalObjects = 100;
+    const objects = Array.from({ length: totalObjects }, (_, index) => ({
+        id: index + 1,
+        name: `Object ${index + 1}`
+    }));
+
+    let currentPage = 0;
+    const itemsPerPage = 10;
+
+    function renderObjects(page) {
+        const start = page * itemsPerPage;
+        const end = start + itemsPerPage;
+        const pageObjects = objects.slice(start, end);
+
+        const container = document.getElementById('objects-container');
+        container.innerHTML = pageObjects.map(obj => `<div>${obj.name}</div>`).join('');
+    }
+
+    function changePage(direction) {
+        const newPage = currentPage + direction;
+        if (newPage >= 0 && newPage < Math.ceil(totalObjects / itemsPerPage)) {
+            currentPage = newPage;
+            renderObjects(currentPage);
+        }
+    }
+
+    window.onload = () => renderObjects(currentPage);
+</script>
+</body>
+</html>

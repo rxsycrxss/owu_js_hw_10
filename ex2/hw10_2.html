@@ -1,0 +1,38 @@
+<!--просто хочу спробувати зробити все в одному файлі-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ціна з оновленням</title>
+    <style>
+        .price-container {
+            font-size: 24px;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="price-container" id="price">
+    100грн
+</div>
+
+<script>
+
+    let currentPrice = parseInt(localStorage.getItem('price')) || 100
+
+    let lastUpdateTime = parseInt(localStorage.getItem('lastUpdateTime')) || 0;
+
+    const currentTime = new Date().getTime();
+
+    if (currentTime - lastUpdateTime >= 10000) {
+        currentPrice += 10;
+    }
+
+    localStorage.setItem('price', currentPrice);
+    localStorage.setItem('lastUpdateTime', currentTime);
+
+    document.getElementById('price').innerText = currentPrice + 'грн';
+</script>
+</body>
+</html>
